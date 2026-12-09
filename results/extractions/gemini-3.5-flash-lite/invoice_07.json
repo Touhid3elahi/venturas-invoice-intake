@@ -3,7 +3,7 @@
     "model": "gemini-3.5-flash-lite",
     "input_tokens": 1518,
     "output_tokens": 498,
-    "seconds": 9.14
+    "seconds": 2.49
   },
   "extraction": {
     "invoice_number": "YM-2026-0107",

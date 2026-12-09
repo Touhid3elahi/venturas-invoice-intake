@@ -2,8 +2,8 @@
   "meta": {
     "model": "gemini-3.5-flash-lite",
     "input_tokens": 1518,
-    "output_tokens": 427,
-    "seconds": 2.54
+    "output_tokens": 428,
+    "seconds": 3.0
   },
   "extraction": {
     "invoice_number": "SSL-2026-0203",
@@ -15,7 +15,7 @@
     "currency": "JPY",
     "lines": [
       {
-        "description": "倉庫保管料 (1月分)",
+        "description": "倉庫保管料（1月分）",
         "quantity": null,
         "unit": "式",
         "unit_price": null,

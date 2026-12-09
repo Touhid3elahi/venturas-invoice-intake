@@ -87,25 +87,25 @@ I did not trust any single number the model returned:
 
 The gap I could not close is a **misread invoice number on a scan**: arithmetic passes, there is no text layer, and on a re-sent copy the duplicate check misses it (section 8).
 
-All results here come from one real run (`gemini-3.5-flash-lite`, free tier, recorded in `results/`), compared with my hand-read `ground_truth/` by `evaluate.py`. Of 12 invoices, 7 had no field difference, and wrong registrations were zero: the five registered invoices matched the ground truth in every field.
+All results here come from real runs of `gemini-3.5-flash-lite` (the first before and the second after the text-layer fix; every number below is from the second, recorded in `results/`), compared with my hand-read `ground_truth/` by `evaluate.py`. Of 12 invoices, 10 had no field difference, and wrong registrations were zero: the eight registered invoices matched the ground truth in every field. The two with differences are 07 and 08, both below, and both were stopped by the checks.
 
-On 01, 02 and 03, the PDFs with a text layer, the unit (単位) column came back empty on every line because their fonts are not embedded, so they were held ("no unit; the API requires one"). Read correctly, they register, as the fixture run (`python run.py --extractor fixture --reset`) shows. The text layer is now sent with the page, but that run predates the change and the model has not been re-run with it.
+On 01, 02 and 03, the PDFs with a text layer, the unit (単位) column came back empty on every line in my first run because their fonts are not embedded, so all three were held ("no unit; the API requires one"). The fix was to send the PDF's text layer together with the page. After the fix, all three read correctly and register.
 
 **A case where the AI got it wrong**
 
-Invoice 07 (skewed scan): quantity and unit price shifted down one row, so line 2 carried line 1's 120 and 1,250 next to its own amount of 136,000, which was read correctly. Code stopped it twice: as a duplicate of 01, and because line 1 had lost its unit. The quantity × price check did not run on it but covers this error: 120 × 1,250 = 150,000, not 136,000.
+Invoice 07 (skewed scan): quantity and unit price shifted down one row, so line 2 carried line 1's 120 and 1,250 next to its own amount of 136,000, which was read correctly. Code stopped it twice: as a duplicate of 01, and because line 1 had lost its unit. The quantity × price check did not run on it but covers this error: 120 × 1,250 = 150,000, not 136,000. The same misread happened again in the second run, so it is not a one-off.
 
 Invoice 08: the handwritten "→3/15 に変更", a due-date change, was read as "1234567 5 に変更" and reported as a change to the bank details. It was still held: any handwriting that may change a field is held and the printed value kept. The misreading would matter if the reviewer trusted the note text instead of the document, so the screen shows the original next to the data.
 
 ## 6. Integrating with the accounting system
 
-The checks mirror the API's rules (integer yen, tax rounded down per code, totals that add up, known partner, no duplicate), so invoices are stopped **before** the API with a readable reason. If the API still rejects one, it goes to review with the API's error code. The table is the recorded run.
+The checks mirror the API's rules (integer yen, tax rounded down per code, totals that add up, known partner, no duplicate), so invoices are stopped **before** the API with a readable reason. If the API still rejects one, it goes to review with the API's error code. The table is the second real run, after the text-layer fix.
 
 | Invoice | Result | How you handled it |
 |---|---|---|
-| 01 YM-2026-0107 | **Review** | Text-layer PDF. Held: "no unit; the API requires one" |
-| 02 OSK-26-0112 | **Review** | Two pages, 26 lines. Held: no unit |
-| 03 TF-2026-0115 | **Review** | Mixed 8% / 10%. Held: no unit |
+| 01 YM-2026-0107 | Registered | Text-layer PDF; units now read thanks to the text layer (held in the first run: "no unit") |
+| 02 OSK-26-0112 | Registered | Two pages, 26 lines; held in the first run for the same reason |
+| 03 TF-2026-0115 | Registered | Mixed 8% / 10%; held in the first run for the same reason |
 | 04 SATO-260118 | Registered | Handwritten receipt note "受領 1/20 経理" logged, ignored |
 | 05 MIT-2026-011 | Registered | Lump-sum lines sent with `quantity: null` |
 | 06 YM-2026-0122 | Registered | Printed as ヤマダ製作所; matched by alias and registration number |
@@ -118,9 +118,9 @@ The checks mirror the API's rules (integer yen, tax rounded down per code, total
 
 ## 7. Cost, limits, and risk in production
 
-- **Cost per invoice** (and what makes it up): about USD 0.002. One model call per invoice; the 12 samples averaged 1,376 input and 622 output tokens (thinking included). Paid-tier price of `gemini-3.5-flash-lite` (Gemini API pricing page, 2026-12-08): USD 0.30 per 1M input tokens, USD 2.50 per 1M output. So (1,376 × 0.30 + 622 × 2.50) / 1,000,000; output is about 80% of it. The text layer adds a few hundred input tokens on text PDFs only.
+- **Cost per invoice** (and what makes it up): about USD 0.002. One model call per invoice; the 12 samples averaged 1,528 input and 625 output tokens (thinking included; 18,332 and 7,501 in total, text layer included). Paid-tier price of `gemini-3.5-flash-lite` (Gemini API pricing page, 2026-12-08): USD 0.30 per 1M input tokens, USD 2.50 per 1M output. So (1,528 × 0.30 + 625 × 2.50) / 1,000,000; output is about 77% of it. The 26-line invoice 02 alone used 2,553 input and 2,218 output tokens.
 - **Monthly cost at 1,000 invoices per month**: about USD 2 on the paid tier (a few hundred yen), about USD 1 in batch mode. The cost that matters is reviewer time, not the model.
-- **Processing time per invoice**: 7.8 seconds on average for the model call. Invoices are processed one at a time, so 1,000 take about 2.2 hours.
+- **Processing time per invoice**: 3.1 seconds on average for the model call (2.3 to 5.6 seconds; about 37 seconds for all 12). Invoices are processed one at a time, so 1,000 take about 50 minutes.
 - **Where this breaks first**: rate limits. The code retries per-minute 429 and 500/503 errors, but 1,000 invoices at month-end need a paid tier or a queue spread over the month.
 - **How you would find out if something was registered incorrectly**: every pipeline and review decision is a line in `results/audit.log.jsonl`, and the model's raw output is kept in `results/extractions/`. I would add a monthly reconciliation against supplier statements and a weekly re-check of a sample of auto-registered invoices.
 

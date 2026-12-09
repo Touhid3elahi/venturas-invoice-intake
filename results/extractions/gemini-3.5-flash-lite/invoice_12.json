@@ -3,7 +3,7 @@
     "model": "gemini-3.5-flash-lite",
     "input_tokens": 1518,
     "output_tokens": 463,
-    "seconds": 6.27
+    "seconds": 2.99
   },
   "extraction": {
     "invoice_number": "MIT-2026-014",

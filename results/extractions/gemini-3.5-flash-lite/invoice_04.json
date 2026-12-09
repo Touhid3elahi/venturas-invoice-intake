@@ -2,8 +2,8 @@
   "meta": {
     "model": "gemini-3.5-flash-lite",
     "input_tokens": 1518,
-    "output_tokens": 491,
-    "seconds": 2.53
+    "output_tokens": 490,
+    "seconds": 2.93
   },
   "extraction": {
     "invoice_number": "SATO-260118",
@@ -46,7 +46,7 @@
       {
         "text": "受領 1/20 経理",
         "kind": "handwritten",
-        "location": "top center, near addressee",
+        "location": "Top area near addressee",
         "affects_field": null
       }
     ],

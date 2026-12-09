@@ -2,8 +2,8 @@
   "meta": {
     "model": "gemini-3.5-flash-lite",
     "input_tokens": 1518,
-    "output_tokens": 417,
-    "seconds": 6.61
+    "output_tokens": 401,
+    "seconds": 2.55
   },
   "extraction": {
     "invoice_number": "YM-2026-0122",

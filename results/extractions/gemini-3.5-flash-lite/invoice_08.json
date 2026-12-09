@@ -2,8 +2,8 @@
   "meta": {
     "model": "gemini-3.5-flash-lite",
     "input_tokens": 1518,
-    "output_tokens": 565,
-    "seconds": 6.72
+    "output_tokens": 569,
+    "seconds": 4.54
   },
   "extraction": {
     "invoice_number": "TF-2026-0125",
@@ -51,13 +51,13 @@
       {
         "text": "至急",
         "kind": "handwritten",
-        "location": "Top left near addressee",
+        "location": "Top left, next to addressee",
         "affects_field": null
       },
       {
         "text": "1234567 5 に変更",
         "kind": "handwritten",
-        "location": "Bottom left after bank details",
+        "location": "Bottom left, next to bank details",
         "affects_field": "bank_details"
       }
     ],

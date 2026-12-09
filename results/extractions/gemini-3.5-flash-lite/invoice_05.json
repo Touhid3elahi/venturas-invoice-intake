@@ -2,8 +2,8 @@
   "meta": {
     "model": "gemini-3.5-flash-lite",
     "input_tokens": 1518,
-    "output_tokens": 493,
-    "seconds": 5.89
+    "output_tokens": 495,
+    "seconds": 2.93
   },
   "extraction": {
     "invoice_number": "MIT-2026-011",
@@ -15,7 +15,7 @@
     "currency": "JPY",
     "lines": [
       {
-        "description": "基幹システム保守 (1月分)",
+        "description": "基幹システム保守（1月分）",
         "quantity": null,
         "unit": "式",
         "unit_price": null,
@@ -23,7 +23,7 @@
         "tax_rate": null
       },
       {
-        "description": "障害対応 (時間外)",
+        "description": "障害対応（時間外）",
         "quantity": "6",
         "unit": "時間",
         "unit_price": "12,000",
@@ -31,7 +31,7 @@
         "tax_rate": null
       },
       {
-        "description": "VPN 回線利用料",
+        "description": "VPN回線利用料",
         "quantity": null,
         "unit": "式",
         "unit_price": null,

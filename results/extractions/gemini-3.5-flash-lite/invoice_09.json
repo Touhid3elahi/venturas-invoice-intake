@@ -3,7 +3,7 @@
     "model": "gemini-3.5-flash-lite",
     "input_tokens": 958,
     "output_tokens": 406,
-    "seconds": 6.91
+    "seconds": 2.64
   },
   "extraction": {
     "invoice_number": "OSK-26-0128",
