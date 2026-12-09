@@ -4,6 +4,7 @@
 - Submission date (YYYY-MM-DD): 2026-12-10
 - Hours actually spent: about 4 (breakdown at the end of section 3)
 - Repository / how to run it: https://github.com/Touhid3elahi/venturas-invoice-intake. `pip install -r requirements.txt`, set `GEMINI_API_KEY`, then `python run.py --reset`. Review screen: `python review_server.py` → http://localhost:8090. Details in `README.md`.
+- Demo video (3 min): https://youtu.be/qyx2kQ9gACo
 
 ## 1. Understanding the request
 
