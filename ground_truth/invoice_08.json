@@ -1,0 +1,59 @@
+{
+  "invoice_number": "TF-2026-0125",
+  "issue_date_raw": "2026年1月25日",
+  "due_date_raw": "2026年2月25日",
+  "supplier_name": "東京フーズ株式会社",
+  "supplier_registration_no": "T3030003000303",
+  "bill_to": "株式会社サンプル商事 経理部",
+  "currency": "JPY",
+  "lines": [
+    {
+      "description": "冷凍食材セット",
+      "quantity": "12",
+      "unit": "箱",
+      "unit_price": "8,600",
+      "amount": "103,200",
+      "tax_rate": "8%"
+    },
+    {
+      "description": "保冷配送料",
+      "quantity": null,
+      "unit": "式",
+      "unit_price": null,
+      "amount": "6,800",
+      "tax_rate": "10%"
+    }
+  ],
+  "subtotal": "110,000",
+  "tax_breakdown": [
+    {
+      "rate": "10%",
+      "taxable_amount": "6,800",
+      "tax_amount": "680"
+    },
+    {
+      "rate": "8%",
+      "taxable_amount": "103,200",
+      "tax_amount": "8,256"
+    }
+  ],
+  "total": "118,936",
+  "headline_total": "118,936",
+  "bank_details": "架空銀行 丸の内支店 普通 1234567",
+  "annotations": [
+    {
+      "text": "至急",
+      "kind": "handwritten",
+      "location": "next to the addressee",
+      "affects_field": null
+    },
+    {
+      "text": "→3/15 に変更",
+      "kind": "handwritten",
+      "location": "over the bank details line, below the due date",
+      "affects_field": "due_date"
+    }
+  ],
+  "uncertain_fields": [],
+  "page_count": 1
+}

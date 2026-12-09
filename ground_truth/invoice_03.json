@@ -1,0 +1,62 @@
+{
+  "invoice_number": "TF-2026-0115",
+  "issue_date_raw": "2026年1月15日",
+  "due_date_raw": "2026年2月15日",
+  "supplier_name": "東京フーズ株式会社",
+  "supplier_registration_no": "T3030003000303",
+  "bill_to": "株式会社サンプル商事 経理部",
+  "currency": "JPY",
+  "lines": [
+    {
+      "description": "業務用コーヒー豆 1kg",
+      "quantity": "24",
+      "unit": "袋",
+      "unit_price": "2,800",
+      "amount": "67,200",
+      "tax_rate": "8%"
+    },
+    {
+      "description": "紙コップ 100個入",
+      "quantity": "30",
+      "unit": "箱",
+      "unit_price": "1,200",
+      "amount": "36,000",
+      "tax_rate": "10%"
+    },
+    {
+      "description": "ミネラルウォーター 2L",
+      "quantity": "48",
+      "unit": "本",
+      "unit_price": "180",
+      "amount": "8,640",
+      "tax_rate": "8%"
+    },
+    {
+      "description": "配送手数料",
+      "quantity": null,
+      "unit": "式",
+      "unit_price": null,
+      "amount": "3,500",
+      "tax_rate": "10%"
+    }
+  ],
+  "subtotal": "115,340",
+  "tax_breakdown": [
+    {
+      "rate": "10%",
+      "taxable_amount": "39,500",
+      "tax_amount": "3,950"
+    },
+    {
+      "rate": "8%",
+      "taxable_amount": "75,840",
+      "tax_amount": "6,067"
+    }
+  ],
+  "total": "125,357",
+  "headline_total": "125,357",
+  "bank_details": "架空銀行 丸の内支店 普通 1234567",
+  "annotations": [],
+  "uncertain_fields": [],
+  "page_count": 1
+}

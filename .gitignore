@@ -1,0 +1,7 @@
+results/*
+!results/extractions/
+results/extractions/*
+!results/extractions/gemini-3.5-flash-lite/
+__pycache__/
+*.pyc
+.env

@@ -1,0 +1,49 @@
+{
+  "invoice_number": "MIT-2026-011",
+  "issue_date_raw": "2026年1月20日",
+  "due_date_raw": "2026年2月28日",
+  "supplier_name": "みらいITソリューションズ株式会社",
+  "supplier_registration_no": "T5050005000505",
+  "bill_to": "株式会社サンプル商事 経理部",
+  "currency": "JPY",
+  "lines": [
+    {
+      "description": "基幹システム保守 (1月分)",
+      "quantity": null,
+      "unit": "式",
+      "unit_price": null,
+      "amount": "280,000",
+      "tax_rate": null
+    },
+    {
+      "description": "障害対応 (時間外)",
+      "quantity": "6",
+      "unit": "時間",
+      "unit_price": "12,000",
+      "amount": "72,000",
+      "tax_rate": null
+    },
+    {
+      "description": "VPN 回線利用料",
+      "quantity": null,
+      "unit": "式",
+      "unit_price": null,
+      "amount": "45,000",
+      "tax_rate": null
+    }
+  ],
+  "subtotal": "397,000",
+  "tax_breakdown": [
+    {
+      "rate": "10%",
+      "taxable_amount": "397,000",
+      "tax_amount": "39,700"
+    }
+  ],
+  "total": "436,700",
+  "headline_total": "436,700",
+  "bank_details": "架空銀行 丸の内支店 普通 1234567",
+  "annotations": [],
+  "uncertain_fields": [],
+  "page_count": 1
+}

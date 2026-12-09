@@ -1,0 +1,48 @@
+{
+  "invoice_number": "SATO-260118",
+  "issue_date_raw": "2026/01/18",
+  "due_date_raw": "2026/03/31",
+  "supplier_name": "有限会社佐藤商店",
+  "supplier_registration_no": "T2020002000202",
+  "bill_to": "株式会社サンプル商事 経理部",
+  "currency": "JPY",
+  "lines": [
+    {
+      "description": "事務用品セット",
+      "quantity": "15",
+      "unit": "セット",
+      "unit_price": "4,800",
+      "amount": "¥72,000",
+      "tax_rate": null
+    },
+    {
+      "description": "コピー用紙 A4",
+      "quantity": "60",
+      "unit": "箱",
+      "unit_price": "2,450",
+      "amount": "¥147,000",
+      "tax_rate": null
+    }
+  ],
+  "subtotal": "¥219,000",
+  "tax_breakdown": [
+    {
+      "rate": "10%",
+      "taxable_amount": "219,000",
+      "tax_amount": "¥21,900"
+    }
+  ],
+  "total": "¥240,900",
+  "headline_total": "¥240,900",
+  "bank_details": "架空銀行 丸の内支店 普通 1234567",
+  "annotations": [
+    {
+      "text": "受領 1/20 経理",
+      "kind": "handwritten",
+      "location": "next to the addressee",
+      "affects_field": null
+    }
+  ],
+  "uncertain_fields": [],
+  "page_count": 1
+}

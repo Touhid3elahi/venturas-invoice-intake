@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "model": "gemini-3.5-flash-lite",
+    "input_tokens": 1518,
+    "output_tokens": 417,
+    "seconds": 6.61
+  },
+  "extraction": {
+    "invoice_number": "YM-2026-0122",
+    "issue_date_raw": "2026年1月22日",
+    "due_date_raw": "2026年2月28日",
+    "supplier_name": "ヤマダ製作所",
+    "supplier_registration_no": "T1010001000101",
+    "bill_to": "株式会社サンプル商事 経理部 御中",
+    "currency": "JPY",
+    "lines": [
+      {
+        "description": "表面処理加工",
+        "quantity": "200",
+        "unit": "個",
+        "unit_price": "340",
+        "amount": "68,000",
+        "tax_rate": null
+      },
+      {
+        "description": "特急対応費",
+        "quantity": null,
+        "unit": "式",
+        "unit_price": null,
+        "amount": "25,000",
+        "tax_rate": null
+      }
+    ],
+    "subtotal": "93,000",
+    "tax_breakdown": [
+      {
+        "rate": "10%",
+        "taxable_amount": "93,000",
+        "tax_amount": "9,300"
+      }
+    ],
+    "total": "102,300",
+    "headline_total": "102,300",
+    "bank_details": "架空銀行 丸の内支店 普通 1234567",
+    "annotations": [],
+    "uncertain_fields": [],
+    "page_count": 1
+  }
+}

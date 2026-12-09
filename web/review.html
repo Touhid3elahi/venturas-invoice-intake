@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoice Intake - Review</title>
+<style>
+  :root {
+    --navy: #1f3a5f; --navy-2: #2c4f7c; --line: #d5dbe3; --bg: #f4f6f9; --text: #1d2630; --muted: #66727f;
+    --ok: #1e7a4c; --ok-bg: #e6f4ec; --warn: #9a6500; --warn-bg: #fff4d6; --ng: #b3261e; --ng-bg: #fdeaea;
+    --sel: #e8eef7;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 12px/1.45 "Segoe UI", "Hiragino Sans", "Yu Gothic UI", Meiryo, sans-serif; color: var(--text); background: var(--bg); }
+  header { background: var(--navy); color: #fff; display: flex; align-items: center; gap: 16px; padding: 6px 12px; }
+  header h1 { font-size: 13px; margin: 0; font-weight: 600; letter-spacing: .02em; }
+  header .counts { display: flex; gap: 6px; }
+  header .who { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+  header input { font: inherit; padding: 2px 6px; width: 140px; border: 1px solid #8aa0bd; border-radius: 2px; }
+  .chip { padding: 1px 7px; border-radius: 2px; font-size: 11px; background: rgba(255,255,255,.14); }
+  .layout { display: grid; grid-template-columns: 560px 1fr; height: calc(100vh - 31px); }
+  .list { border-right: 1px solid var(--line); background: #fff; overflow: auto; }
+  .tabs { display: flex; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: #fff; z-index: 1; }
+  .tabs button { font: inherit; border: 0; background: none; padding: 5px 10px; cursor: pointer; color: var(--muted); border-bottom: 2px solid transparent; }
+  .tabs button.on { color: var(--navy); border-bottom-color: var(--navy); font-weight: 600; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { padding: 3px 6px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+  th { background: #eef1f5; font-weight: 600; color: #445; font-size: 11px; position: sticky; top: 27px; }
+  .list tr.row { cursor: pointer; }
+  .list tr.row:hover { background: #f7f9fc; }
+  .list tr.row.sel { background: var(--sel); }
+  .ell { max-width: 170px; overflow: hidden; text-overflow: ellipsis; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .neg { color: var(--ng); }
+  .badge { display: inline-block; padding: 0 6px; border-radius: 2px; font-size: 11px; font-weight: 600; border: 1px solid; }
+  .b-ok { color: var(--ok); background: var(--ok-bg); border-color: #b5dcc6; }
+  .b-warn { color: var(--warn); background: var(--warn-bg); border-color: #ecd28d; }
+  .b-ng { color: var(--ng); background: var(--ng-bg); border-color: #f0b8b4; }
+  .b-mute { color: var(--muted); background: #eef1f5; border-color: var(--line); }
+  .detail { display: grid; grid-template-columns: minmax(380px, 46%) 1fr; overflow: hidden; }
+  .doc { background: #e3e7ed; overflow: auto; padding: 8px; border-right: 1px solid var(--line); }
+  .doc img { width: 100%; display: block; margin-bottom: 8px; box-shadow: 0 1px 3px rgba(0,0,0,.2); background: #fff; }
+  .data { overflow: auto; padding: 10px 12px 0; }
+  .empty { color: var(--muted); padding: 40px; text-align: center; }
+  h2 { font-size: 13px; margin: 0 0 6px; display: flex; align-items: center; gap: 8px; }
+  h3 { font-size: 11px; margin: 12px 0 4px; color: var(--navy); border-left: 3px solid var(--navy); padding-left: 6px; }
+  .findings div { padding: 3px 8px; margin-bottom: 2px; border-left: 3px solid; }
+  .f-BLOCK { background: var(--ng-bg); border-color: var(--ng) !important; }
+  .f-REVIEW { background: var(--warn-bg); border-color: #d49a00 !important; }
+  .f-INFO { background: #f1f3f6; border-color: #b8c1cc !important; color: var(--muted); }
+  .f-check { font-weight: 600; margin-right: 6px; }
+  .grid { display: grid; grid-template-columns: 110px 1fr; border: 1px solid var(--line); background: #fff; }
+  .grid > div { padding: 3px 8px; border-bottom: 1px solid var(--line); }
+  .grid > .k { background: #f6f8fa; color: #445; font-weight: 600; }
+  .grid > div:nth-last-child(-n+2) { border-bottom: 0; }
+  .grid input, .grid select { font: inherit; padding: 1px 4px; border: 1px solid #c3ccd7; border-radius: 2px; width: 190px; }
+  .grid input:disabled, .grid select:disabled { border-color: transparent; background: transparent; color: var(--text); }
+  .flag { background: var(--warn-bg) !important; }
+  .flag-ng { background: var(--ng-bg) !important; }
+  .sub { color: var(--muted); margin-left: 8px; }
+  .lines { background: #fff; border: 1px solid var(--line); }
+  .lines th { position: static; }
+  .totals { margin-left: auto; width: 280px; margin-top: 4px; background: #fff; border: 1px solid var(--line); }
+  .totals td:first-child { color: #445; font-weight: 600; background: #f6f8fa; }
+  .totals tr.grand td { font-weight: 700; font-size: 13px; border-top: 2px solid var(--navy); }
+  .actions { position: sticky; bottom: 0; margin: 12px -12px 0; background: #fff; border-top: 1px solid var(--line); padding: 8px 12px; display: flex; gap: 8px; align-items: center; }
+  .actions input { font: inherit; flex: 1; padding: 4px 6px; border: 1px solid #c3ccd7; border-radius: 2px; }
+  button.act { font: inherit; padding: 4px 14px; border-radius: 2px; cursor: pointer; border: 1px solid; font-weight: 600; }
+  .approve { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .approve:hover { background: var(--navy-2); }
+  .reject { background: #fff; color: var(--ng); border-color: #e0a19c; }
+  button.act:disabled { opacity: .4; cursor: default; }
+  .msg { padding: 4px 8px; margin-top: 8px; }
+  .msg.err { background: var(--ng-bg); color: var(--ng); }
+  .msg.ok { background: var(--ok-bg); color: var(--ok); }
+  .meta { color: var(--muted); margin-top: 10px; font-size: 11px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Invoice Intake &nbsp;|&nbsp; Review</h1>
+  <div class="counts" id="counts"></div>
+  <div class="who">Reviewer <input id="reviewer" placeholder="your name"></div>
+</header>
+<div class="layout">
+  <div class="list">
+    <div class="tabs" id="tabs"></div>
+    <table>
+      <thead><tr><th>File</th><th>Status</th><th>Supplier</th><th>Invoice No.</th><th class="num">Total (JPY)</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <div class="detail" id="detail"><div class="empty" style="grid-column: 1 / -1">Select an invoice</div></div>
+</div>
+
+<script>
+const STATUS = {
+  registered: ["Registered", "b-ok"],
+  registered_after_review: ["Registered (reviewed)", "b-ok"],
+  would_register: ["Would register", "b-ok"],
+  needs_review: ["Needs review", "b-warn"],
+  rejected_duplicate: ["Duplicate", "b-ng"],
+  rejected_by_reviewer: ["Rejected", "b-mute"],
+};
+const TABS = [
+  ["review", "Needs review", r => r.status === "needs_review"],
+  ["all", "All", () => true],
+  ["done", "Registered", r => r.status.startsWith("registered") || r.status === "would_register"],
+  ["rejected", "Rejected", r => r.status.startsWith("rejected")],
+];
+let state = { rows: [], partners: [], tab: "review", file: null, apiError: null };
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const yen = n => n == null ? "" : (n < 0 ? `<span class="neg">△${Math.abs(n).toLocaleString("ja-JP")}</span>` : n.toLocaleString("ja-JP"));
+function wareki(iso) {
+  if (!iso) return "";
+  const [y, m, d] = iso.split("-").map(Number);
+  return y >= 2019 ? `令和${y - 2018}年${m}月${d}日` : "";
+}
+function partnerName(code) { return (state.partners.find(p => p.partner_code === code) || {}).name || ""; }
+
+// Which fields a finding points at, so the reviewer sees where to look.
+function flaggedFields(row) {
+  const f = {};
+  for (const x of row.findings) {
+    if (x.severity === "INFO") continue;
+    const cls = x.severity === "BLOCK" ? "flag-ng" : "flag";
+    if (x.check === "partner") f.partner_code = cls;
+    if (x.check === "duplicate" || x.check === "text_layer") f.invoice_number = cls;
+    if (x.check === "dates") { f.issue_date = cls; f.due_date = cls; }
+    if (x.check === "handwriting") for (const k of ["due_date", "issue_date", "invoice_number"]) if (x.message.includes(k)) f[k] = cls;
+    if (x.check === "arithmetic" || x.check === "tax") f.totals = cls;
+  }
+  return f;
+}
+
+async function load() {
+  const res = await fetch("/api/run");
+  const data = await res.json();
+  state.rows = data.rows; state.partners = data.partners; state.apiError = data.api_error;
+  if (!state.file) state.file = (state.rows.find(r => r.status === "needs_review") || state.rows[0] || {}).file;
+  render();
+}
+
+function render() {
+  const c = {};
+  state.rows.forEach(r => c[r.status] = (c[r.status] || 0) + 1);
+  $("counts").innerHTML = Object.entries(c).map(([k, v]) => `<span class="chip">${esc((STATUS[k] || [k])[0])} ${v}</span>`).join("");
+  $("tabs").innerHTML = TABS.map(([id, label, fn]) =>
+    `<button class="${state.tab === id ? "on" : ""}" data-tab="${id}">${label} (${state.rows.filter(fn).length})</button>`).join("");
+  const filter = TABS.find(t => t[0] === state.tab)[2];
+  $("rows").innerHTML = state.rows.filter(filter).map(r => {
+    const p = r.payload || {}; const [label, cls] = STATUS[r.status] || [r.status, "b-mute"];
+    return `<tr class="row ${r.file === state.file ? "sel" : ""}" data-file="${esc(r.file)}">
+      <td>${esc(r.file)}</td><td><span class="badge ${cls}">${label}</span></td>
+      <td class="ell" title="${esc(partnerName(p.partner_code))}">${esc(partnerName(p.partner_code) || (r.partner || {}).name || "-")}</td>
+      <td>${esc(p.invoice_number || "-")}</td><td class="num">${yen(p.total_amount)}</td></tr>`;
+  }).join("") || `<tr><td colspan="5" class="empty">Nothing here</td></tr>`;
+  renderDetail();
+}
+
+function renderDetail() {
+  const r = state.rows.find(x => x.file === state.file);
+  if (!r) { $("detail").innerHTML = `<div class="empty" style="grid-column:1/-1">Select an invoice</div>`; return; }
+  const p = r.payload || {}; const flags = flaggedFields(r); const open = r.status === "needs_review";
+  const [label, cls] = STATUS[r.status] || [r.status, "b-mute"];
+  const doc = r.file.toLowerCase().endsWith(".pdf")
+    ? Array.from({ length: r.pages || 1 }, (_, i) => `<img src="/page/${encodeURIComponent(r.file)}/${i}" alt="${esc(r.file)} page ${i + 1}">`).join("")
+    : `<img src="/doc/${encodeURIComponent(r.file)}" alt="${esc(r.file)}">`;
+  const dis = open ? "" : "disabled";
+  const options = [`<option value="">(not in master)</option>`].concat(state.partners.map(x =>
+    `<option value="${esc(x.partner_code)}" ${x.partner_code === p.partner_code ? "selected" : ""}>${esc(x.partner_code)} ${esc(x.name)}</option>`)).join("");
+  const field = (k, label, input, sub = "") => `<div class="k ${flags[k] || ""}">${label}</div><div class="${flags[k] || ""}">${input}${sub}</div>`;
+  const lines = (p.lines || []).map(l => `<tr><td>${esc(l.description)}</td><td class="num">${l.quantity ?? ""}</td><td>${esc(l.unit)}</td>
+      <td class="num">${yen(l.unit_price)}</td><td class="num">${yen(l.amount)}</td><td>${esc(l.tax_code)}</td></tr>`).join("");
+  const review = r.review ? `<div class="msg ok">${esc(r.review.reviewer)}: ${esc(r.review.note)}</div>` : "";
+
+  $("detail").innerHTML = `
+    <div class="doc">${doc}</div>
+    <div class="data">
+      <h2>${esc(r.file)} <span class="badge ${cls}">${label}</span>${r.accounting_id ? `<span class="sub">${esc(r.accounting_id)}</span>` : ""}</h2>
+      <h3>Checks</h3>
+      <div class="findings">${r.findings.map(f => `<div class="f-${f.severity}"><span class="f-check">${esc(f.severity)} · ${esc(f.check)}</span>${esc(f.message)}</div>`).join("") || `<div class="f-INFO">All checks passed</div>`}</div>
+      ${r.payload ? `
+      <h3>Header</h3>
+      <div class="grid">
+        ${field("partner_code", "Supplier", `<select id="e-partner_code" ${dis}>${options}</select>`)}
+        ${field("invoice_number", "Invoice No.", `<input id="e-invoice_number" value="${esc(p.invoice_number)}" ${dis}>`)}
+        ${field("issue_date", "Issue date", `<input id="e-issue_date" type="date" value="${esc(p.issue_date)}" ${dis}>`, `<span class="sub">${wareki(p.issue_date)}</span>`)}
+        ${field("due_date", "Due date", `<input id="e-due_date" type="date" value="${esc(p.due_date)}" ${dis}>`, `<span class="sub">${wareki(p.due_date)}</span>`)}
+      </div>
+      <h3>Lines</h3>
+      <table class="lines"><thead><tr><th>Description</th><th class="num">Qty</th><th>Unit</th><th class="num">Unit price</th><th class="num">Amount</th><th>Tax</th></tr></thead><tbody>${lines}</tbody></table>
+      <table class="totals ${flags.totals || ""}">
+        <tr><td>Subtotal</td><td class="num">${yen(p.subtotal)}</td></tr>
+        <tr><td>Consumption tax</td><td class="num">${yen(p.tax_amount)}</td></tr>
+        <tr class="grand"><td>Total</td><td class="num">¥${yen(p.total_amount)}</td></tr>
+      </table>` : `<div class="msg err">No usable data was extracted. Enter this invoice by hand.</div>`}
+      ${review}
+      <div id="msg"></div>
+      <div class="meta">Model: ${esc((r.extraction_meta || {}).model || "-")} · processed ${esc(r.processed_at || "")}</div>
+    ${open ? `<div class="actions">
+      <input id="note" placeholder="Reason (required), e.g. 'New due date confirmed with supplier by phone'">
+      <button class="act reject" id="reject">Reject</button>
+      <button class="act approve" id="approve" ${r.payload && !state.apiError ? "" : "disabled"}>Approve &amp; register</button>
+    </div>` : ""}
+    </div>`;
+}
+
+async function act(action) {
+  const reviewer = $("reviewer").value.trim(); const note = $("note").value.trim();
+  if (!reviewer || !note) { showMsg("Enter your name (top right) and a reason.", false); return; }
+  try { localStorage.setItem("reviewer", reviewer); } catch (e) {}
+  const edits = {};
+  for (const k of ["partner_code", "invoice_number", "issue_date", "due_date"]) { const el = $("e-" + k); if (el) edits[k] = el.value; }
+  const res = await fetch(`/api/review/${encodeURIComponent(state.file)}`, {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action, reviewer, note, edits }) });
+  const data = await res.json();
+  if (!data.ok) { showMsg(data.message + (data.details ? " " + JSON.stringify(data.details) : ""), false); return; }
+  const i = state.rows.findIndex(r => r.file === state.file); state.rows[i] = data.row;
+  render(); showMsg(action === "approve" ? `Registered as ${data.row.accounting_id}` : "Rejected", true);
+}
+function showMsg(text, ok) { $("msg").innerHTML = `<div class="msg ${ok ? "ok" : "err"}">${esc(text)}</div>`; }
+
+document.addEventListener("click", e => {
+  const tab = e.target.closest("[data-tab]"); if (tab) { state.tab = tab.dataset.tab; render(); return; }
+  const row = e.target.closest("tr.row"); if (row) { state.file = row.dataset.file; render(); return; }
+  if (e.target.id === "approve") act("approve");
+  if (e.target.id === "reject") act("reject");
+});
+try { $("reviewer").value = localStorage.getItem("reviewer") || ""; } catch (e) {}
+load();
+</script>
+</body>
+</html>

@@ -1,0 +1,241 @@
+{
+  "meta": {
+    "model": "gemini-3.5-flash-lite",
+    "input_tokens": 2553,
+    "output_tokens": 2218,
+    "seconds": 9.89
+  },
+  "extraction": {
+    "invoice_number": "OSK-26-0112",
+    "issue_date_raw": "2026年1月12日",
+    "due_date_raw": "2026年2月20日",
+    "supplier_name": "大阪機械工業株式会社",
+    "supplier_registration_no": "T4040004000404",
+    "bill_to": "株式会社サンプル商事 経理部 御中",
+    "currency": "JPY",
+    "lines": [
+      {
+        "description": "治具部材 No.001",
+        "quantity": "6",
+        "unit": "個",
+        "unit_price": "930",
+        "amount": "5,580",
+        "tax_rate": null
+      },
+      {
+        "description": "治具部材 No.002",
+        "quantity": "7",
+        "unit": "個",
+        "unit_price": "1,060",
+        "amount": "7,420",
+        "tax_rate": null
+      },
+      {
+        "description": "治具部材 No.003",
+        "quantity": "8",
+        "unit": "個",
+        "unit_price": "1,190",
+        "amount": "9,520",
+        "tax_rate": null
+      },
+      {
+        "description": "治具部材 No.004",
+        "quantity": "9",
+        "unit": "個",
+        "unit_price": "1,320",
+        "amount": "11,880",
+        "tax_rate": null
+      },
+      {
+        "description": "治具部材 No.005",
+        "quantity": "10",
+        "unit": "個",
+        "unit_price": "1,450",
+        "amount": "14,500",
+        "tax_rate": null
+      },
+      {
+        "description": "治具部材 No.006",
+        "quantity": "11",
+        "unit": "個",
+        "unit_price": "1,580",
+        "amount": "17,380",
+        "tax_rate": null
+      },
+      {
+        "description": "治具部材 No.007",
+        "quantity": "12",
+        "unit": "個",
+        "unit_price": "1,710",
+        "amount": "20,520",
+        "tax_rate": null
+      },
+      {
+        "description": "治具部材 No.008",
+        "quantity": "13",
+        "unit": "個",
+        "unit_price": "1,840",
+        "amount": "23,920",
+        "tax_rate": null
+      },
+      {
+        "description": "治具部材 No.009",
+        "quantity": "14",
+        "unit": "個",
+        "unit_price": "1,970",
+        "amount": "27,580",
+        "tax_rate": null
+      },
+      {
+        "description": "治具部材 No.010",
+        "quantity": "15",
+        "unit": "個",
+        "unit_price": "2,100",
+        "amount": "31,500",
+        "tax_rate": null
+      },
+      {
+        "description": "治具部材 No.011",
+        "quantity": "16",
+        "unit": "個",
+        "unit_price": "2,230",
+        "amount": "35,680",
+        "tax_rate": null
+      },
+      {
+        "description": "治具部材 No.012",
+        "quantity": "17",
+        "unit": "個",
+        "unit_price": "2,360",
+        "amount": "40,120",
+        "tax_rate": null
+      },
+      {
+        "description": "治具部材 No.013",
+        "quantity": "18",
+        "unit": "個",
+        "unit_price": "2,490",
+        "amount": "44,820",
+        "tax_rate": null
+      },
+      {
+        "description": "治具部材 No.014",
+        "quantity": "19",
+        "unit": "個",
+        "unit_price": "2,620",
+        "amount": "49,780",
+        "tax_rate": null
+      },
+      {
+        "description": "治具部材 No.015",
+        "quantity": "20",
+        "unit": "個",
+        "unit_price": "2,750",
+        "amount": "55,000",
+        "tax_rate": null
+      },
+      {
+        "description": "治具部材 No.016",
+        "quantity": "21",
+        "unit": "個",
+        "unit_price": "2,880",
+        "amount": "60,480",
+        "tax_rate": null
+      },
+      {
+        "description": "治具部材 No.017",
+        "quantity": "22",
+        "unit": "個",
+        "unit_price": "3,010",
+        "amount": "66,220",
+        "tax_rate": null
+      },
+      {
+        "description": "治具部材 No.018",
+        "quantity": "23",
+        "unit": "個",
+        "unit_price": "3,140",
+        "amount": "72,220",
+        "tax_rate": null
+      },
+      {
+        "description": "治具部材 No.019",
+        "quantity": "24",
+        "unit": "個",
+        "unit_price": "3,270",
+        "amount": "78,480",
+        "tax_rate": null
+      },
+      {
+        "description": "治具部材 No.020",
+        "quantity": "25",
+        "unit": "個",
+        "unit_price": "3,400",
+        "amount": "85,000",
+        "tax_rate": null
+      },
+      {
+        "description": "治具部材 No.021",
+        "quantity": "26",
+        "unit": "個",
+        "unit_price": "3,530",
+        "amount": "91,780",
+        "tax_rate": null
+      },
+      {
+        "description": "治具部材 No.022",
+        "quantity": "27",
+        "unit": "個",
+        "unit_price": "3,660",
+        "amount": "98,820",
+        "tax_rate": null
+      },
+      {
+        "description": "治具部材 No.023",
+        "quantity": "28",
+        "unit": "個",
+        "unit_price": "3,790",
+        "amount": "106,120",
+        "tax_rate": null
+      },
+      {
+        "description": "治具部材 No.024",
+        "quantity": "29",
+        "unit": "個",
+        "unit_price": "3,920",
+        "amount": "113,680",
+        "tax_rate": null
+      },
+      {
+        "description": "治具部材 No.025",
+        "quantity": "30",
+        "unit": "個",
+        "unit_price": "4,050",
+        "amount": "121,500",
+        "tax_rate": null
+      },
+      {
+        "description": "治具部材 No.026",
+        "quantity": "31",
+        "unit": "個",
+        "unit_price": "4,180",
+        "amount": "129,580",
+        "tax_rate": null
+      }
+    ],
+    "subtotal": "1,419,080",
+    "tax_breakdown": [
+      {
+        "rate": "10%",
+        "taxable_amount": "1,419,080",
+        "tax_amount": "141,908"
+      }
+    ],
+    "total": "1,560,988",
+    "headline_total": "1,560,988",
+    "bank_details": "架空銀行 丸の内支店 普通 1234567",
+    "annotations": [],
+    "uncertain_fields": [],
+    "page_count": 2
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "model": "gemini-3.5-flash-lite",
+    "input_tokens": 958,
+    "output_tokens": 406,
+    "seconds": 6.91
+  },
+  "extraction": {
+    "invoice_number": "OSK-26-0128",
+    "issue_date_raw": "2026年1月28日",
+    "due_date_raw": "2026年2月20日",
+    "supplier_name": "大阪機械工業株式会社",
+    "supplier_registration_no": "T4040004000404",
+    "bill_to": "株式会社サンプル商事 経理部 御中",
+    "currency": "JPY",
+    "lines": [
+      {
+        "description": "シャフト加工",
+        "quantity": "37",
+        "unit": "個",
+        "unit_price": "2,733",
+        "amount": "101,121",
+        "tax_rate": null
+      },
+      {
+        "description": "熱処理",
+        "quantity": "37",
+        "unit": "個",
+        "unit_price": "891",
+        "amount": "32,967",
+        "tax_rate": null
+      }
+    ],
+    "subtotal": "134,088",
+    "tax_breakdown": [
+      {
+        "rate": "10%",
+        "taxable_amount": "134,088",
+        "tax_amount": "13,408"
+      }
+    ],
+    "total": "147,497",
+    "headline_total": "147,497",
+    "bank_details": "架空銀行 丸の内店 普通 1234567",
+    "annotations": [],
+    "uncertain_fields": [],
+    "page_count": 1
+  }
+}

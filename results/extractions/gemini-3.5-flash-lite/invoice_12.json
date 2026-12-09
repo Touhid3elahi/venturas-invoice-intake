@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "model": "gemini-3.5-flash-lite",
+    "input_tokens": 1518,
+    "output_tokens": 463,
+    "seconds": 6.27
+  },
+  "extraction": {
+    "invoice_number": "MIT-2026-014",
+    "issue_date_raw": "2026年2月10日",
+    "due_date_raw": "2026年3月31日",
+    "supplier_name": "みらいITソリューションズ株式会社",
+    "supplier_registration_no": "T5050005000505",
+    "bill_to": "株式会社サンプル商事 経理部 御中",
+    "currency": "JPY",
+    "lines": [
+      {
+        "description": "業務システム改修",
+        "quantity": null,
+        "unit": "式",
+        "unit_price": null,
+        "amount": "450,000",
+        "tax_rate": null
+      },
+      {
+        "description": "追加ライセンス",
+        "quantity": "5",
+        "unit": "本",
+        "unit_price": "24,000",
+        "amount": "120,000",
+        "tax_rate": null
+      },
+      {
+        "description": "値引き",
+        "quantity": null,
+        "unit": "式",
+        "unit_price": null,
+        "amount": "△ 30,000",
+        "tax_rate": null
+      }
+    ],
+    "subtotal": "540,000",
+    "tax_breakdown": [
+      {
+        "rate": "10%",
+        "taxable_amount": "540,000",
+        "tax_amount": "54,000"
+      }
+    ],
+    "total": "594,000",
+    "headline_total": "594,000",
+    "bank_details": "架空銀行 丸の内支店 普通 1234567",
+    "annotations": [],
+    "uncertain_fields": [],
+    "page_count": 1
+  }
+}
